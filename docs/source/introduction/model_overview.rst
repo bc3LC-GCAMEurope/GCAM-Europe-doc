@@ -3,7 +3,7 @@ Model Overview
 
 GCAM-Europe is built on a modular, sectorally disaggregated structure derived from the GCAM
 framework. The model is developed as a set of interconnected components representing key systems,
-including energy, land use, water resources, and the economy. The current release (v8.11.2) is based on
+including energy, land use, water resources, and the economy. The current release (v8.11.3) is based on
 GCAM-core 8.11.
 
 This modular design allows for flexible configuration of the model and enables analysis at both

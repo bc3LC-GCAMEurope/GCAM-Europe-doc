@@ -64,12 +64,13 @@ g) **Exogenous demand assumptions**
 
 h) **Electricity technology costs without country detail**  
    The JRC costs used for European electricity technologies are EU-wide and do not capture cost differences
-   between countries. Offshore wind and rooftop PV still rely on ATB costs, which are not specific to Europe
+   between countries. After 2050, they follow the trend of the ATB data, which are not specific to Europe
    (see :ref:`Electricity technology costs <electricity-costs>`).
 
 i) **Assumptions on new nuclear capacity**  
    The limited role of new nuclear reactors in Europe is an exogenous assumption, introduced through
-   share-weights, and not a result of the model. It should be reviewed in studies focused on nuclear power.
+   share-weights, and not a result of the model. The value used in the peak segment is provisional. These
+   assumptions should be reviewed in studies focused on nuclear power.
 
 j) **Heat pump consumption by income decile**  
    The distribution of heat pump consumption across deciles is estimated and not observed. The steepness of the

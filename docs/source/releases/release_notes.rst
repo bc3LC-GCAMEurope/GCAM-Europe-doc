@@ -15,6 +15,10 @@ The results quoted on this page are those reported in the pull requests.
      - Date
      - Pull requests
      - Main changes
+   * - v8.11.3
+     - 17 Dec 2026
+     - `#20`_
+     - Updated Eurostat balances; JRC costs for offshore wind and rooftop PV; grid storage
    * - v8.11.2
      - 15 Nov 2026
      - `#18`_, `#19`_
@@ -59,8 +63,61 @@ Upgrading from v8.7.1
   replace any reference to ``cal_broyden_config_diamond.xml`` with ``cal_broyden_config.xml``.
 * **Update custom policy files and queries** that refer to ``wind_offshore`` or to the Generation III nuclear
   technology, as both have been replaced by new technologies.
-* **Do not mix results from different versions.** Electricity costs, land-use emissions, and air pollutant
-  emissions are not directly comparable with those of v8.7.1.
+* **Do not mix results from different versions.** Electricity costs, energy balances, land-use emissions, and air
+  pollutant emissions are not directly comparable with those of v8.7.1.
+
+
+v8.11.3
+-------
+
+Energy balances (`#20`_)
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+* The Eurostat energy balances and the household, heat pump, and dwelling data are updated to the 2026 releases. See
+  :ref:`Energy balances <balance-updates>`.
+* The consumption of pumped hydro is included in the own use of electricity.
+* Solar thermal energy in buildings is no longer counted twice. In the EU-27, it changes from 0.208 to 0.104 EJ in
+  2021.
+* Heat pumps in the United Kingdom are restored in the calibration years.
+* Municipal solid waste uses supply curves by country.
+
+Electricity costs (`#20`_)
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Offshore wind and rooftop PV use JRC costs instead of ATB costs.
+* Existing nuclear reactors use the JRC cost of refurbishment instead of the cost of a new reactor.
+* The cost ratios of the advanced and low technology scenarios are corrected. The largest effect is on nuclear.
+
+See :ref:`Electricity costs <cost-updates>`.
+
+Electricity sector (`#20`_)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* All load segments use the GCAM-core capacity factors. Previously, they were reduced in the intermediate,
+  sub-peak, and peak segments.
+* Grid storage also supplies the sub-peak segment and can charge with intermediate electricity. The ``battery``
+  technology is replaced by ``battery_off`` and ``battery_int``. See :ref:`Grid storage <grid-storage>`.
+* The nuclear share-weight in the peak segment is limited to 0.02.
+* Wind share-weights are adjusted in Belgium, Denmark, Germany, the Netherlands, and the United Kingdom.
+
+Bioenergy and fuel production (`#20`_)
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* European countries have their own share-weights for refining and gas processing.
+* The cost of biomass gasification in Europe is reduced to represent biogas from manure.
+* The expansion of dedicated bioenergy crops is limited in all regions, and more strongly in Europe.
+* Biofuel and coal-to-liquids technologies with carbon capture are introduced more slowly in all regions.
+
+Fossil resources (`#20`_)
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* The capacity of historical vintages is scaled after calibration, so that production does not increase artificially
+  in the first projection period.
+
+.. note::
+
+   **Known issue.** The European onshore wind file, ``onshore_wind_EUR.xml``, is generated but not loaded by the
+   GCAM-Europe configurations. The correction is planned for v8.11.4.
 
 
 v8.11.2
@@ -274,3 +331,4 @@ Households (`#10`_)
 .. _#17: https://github.com/bc3LC-GCAMEurope/gcam-core/pull/17
 .. _#18: https://github.com/bc3LC-GCAMEurope/gcam-core/pull/18
 .. _#19: https://github.com/bc3LC-GCAMEurope/gcam-core/pull/19
+.. _#20: https://github.com/bc3LC-GCAMEurope/gcam-core/pull/20

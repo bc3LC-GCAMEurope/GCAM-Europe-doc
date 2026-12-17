@@ -146,9 +146,15 @@ The three scenarios share the following settings:
 
 - the MACRO module is loaded, with a fixed GDP path (see :ref:`macro-module`);
 - ``liquids_limits_europe.xml`` applies the oil-credit constraints to the
-  segmented European electricity technologies; and
+  segmented European electricity technologies;
 - ``emission_factor_controls_elecS_EUR.xml`` applies emission controls to the
-  electricity load segments.
+  electricity load segments;
+- ``wind_offshore_cal_swadjust.xml`` adjusts the wind share-weights of five
+  countries with historical offshore wind;
+- ``gridstorage_sw_edittogas.xml`` defines the share-weights of grid storage by
+  country; and
+- ``biogas_manure_adp.xml`` reduces the cost of biomass gasification, as most
+  biogas in Europe is produced from manure at a lower cost.
 
 Two optional files are included but commented out:
 
