@@ -59,7 +59,34 @@ g) **Exogenous demand assumptions**
    This implies that behavioural changes, structural economic shifts, and policy-induced demand reductions
    are not endogenously modelled but must be introduced through scenario assumptions.
 
-   
+   The MACRO module partially addresses this limitation, as it allows GDP to be determined endogenously.
+   However, all scenarios use a fixed GDP path by default (see :ref:`macro-module`).
+
+h) **Electricity technology costs without country detail**  
+   The JRC costs used for European electricity technologies are EU-wide and do not capture cost differences
+   between countries. Offshore wind and rooftop PV still rely on ATB costs, which are not specific to Europe
+   (see :ref:`Electricity technology costs <electricity-costs>`).
+
+i) **Assumptions on new nuclear capacity**  
+   The limited role of new nuclear reactors in Europe is an exogenous assumption, introduced through
+   share-weights, and not a result of the model. It should be reviewed in studies focused on nuclear power.
+
+j) **Heat pump consumption by income decile**  
+   The distribution of heat pump consumption across deciles is estimated and not observed. The steepness of the
+   default function is not calibrated, and the method can behave counterintuitively when consumption is highly
+   concentrated in the top decile, as in Croatia. Distributional results for heat pumps should be tested with the
+   alternative rules (see :ref:`Heat pump consumption by decile <heat-pump-shares>`).
+
+k) **Biomass use in buildings**  
+   Biomass in European buildings is represented as modern biomass, so it does not phase out as traditional biomass
+   does in GCAM-core. As a result, CO emissions from this source in Europe remain at around 7 Tg in 2050, compared
+   with about 3.5 Tg in GCAM-core 8.11.
+
+l) **Differences with GCAM-core outside Europe**  
+   GCAM-Europe includes a correction of traditional fuel demand that is not part of GCAM-core. In 2050, global
+   emissions of CO, BC, OC, and NMVOC are between 7% and 14% higher than in GCAM-core 8.11, mainly due to Africa,
+   Pakistan, and South Asia.
+
 
 References
 ==========

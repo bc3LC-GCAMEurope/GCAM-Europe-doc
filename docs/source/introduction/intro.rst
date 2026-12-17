@@ -51,6 +51,9 @@ Key model extensions include:
   data availability
 - Improved representation of the European Single Market for selected sectors, allowing for trade
   between European countries
+- Europe-specific electricity technology costs based on the JRC technology assumptions
+- Separate representation of fixed-bottom and floating offshore wind
+- Reporting of greenhouse gases and air pollutants for all electricity load segments
 
 The model also represents an interconnected electricity system structured into grid regions and
 load segments, enabling a more detailed representation of electricity flows, storage options, and

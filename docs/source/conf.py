@@ -7,7 +7,7 @@ copyright = '2026, Basque Center For Climate Change'
 author = 'Basque Center For Climate Change'
 
 release = '1.0'
-version = '8.7.1'
+version = '8.11.2'
 
 # -- General configuration
 

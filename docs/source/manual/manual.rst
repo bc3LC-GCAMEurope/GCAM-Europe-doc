@@ -112,6 +112,63 @@ Policy files are provided as additional XML files specifying assumptions such
 as carbon prices, taxes, subsidies and other policy measures affecting
 different regions, markets and simulation periods.
 
+.. _scenario-configurations:
+
+Scenario configurations
+^^^^^^^^^^^^^^^^^^^^^^^
+
+Three GCAM-Europe configuration files are provided in ``exe/``:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 34 18 48
+
+   * - Configuration file
+     - Scenario name
+     - Description
+   * - ``configuration_eur_ref.xml``
+     - ``Ref``
+     - Reference scenario, mainly consistent with SSP2
+   * - ``configuration_eur_CLIMPOL.xml``
+     - ``ClimPol``
+     - Reference assumptions plus a fossil CO\ :sub:`2` constraint for the EU-27,
+       climate policies in non-EU regions, and a bioenergy constraint
+   * - ``configuration_eur_DIAMOND.xml``
+     - ``DIAMOND_Baseline``
+     - Reference assumptions plus the DIAMOND policy files. Results are written to
+       ``output/database_basexdb_diamond``
+
+To run one of them, use it as the ``configuration.xml`` file read by
+``run_gcam.bat``. The other configuration files in ``exe/`` belong to GCAM-core
+and are not maintained for GCAM-Europe.
+
+The three scenarios share the following settings:
+
+- the MACRO module is loaded, with a fixed GDP path (see :ref:`macro-module`);
+- ``liquids_limits_europe.xml`` applies the oil-credit constraints to the
+  segmented European electricity technologies; and
+- ``emission_factor_controls_elecS_EUR.xml`` applies emission controls to the
+  electricity load segments.
+
+Two optional files are included but commented out:
+
+- ``EV_calib_basel.xml``, with survey-based electric vehicle adoption rates; and
+- ``eea_trade_tax.xml``, which avoids circular trade within the EEA.
+
+Solver configuration
+^^^^^^^^^^^^^^^^^^^^
+
+All scenarios use the same solver file,
+``input/solution/cal_broyden_config.xml``. The former
+``cal_broyden_config_diamond.xml`` has been removed.
+
+Two options are specific to the GCAM-Europe solver:
+
+- ``max-price-step`` limits the relative price change in each Broyden iteration,
+  which improves stability; and
+- a solution parameter defined for a ``good`` without a ``region`` applies to all
+  regions.
+
 ``output/``
 -----------
 

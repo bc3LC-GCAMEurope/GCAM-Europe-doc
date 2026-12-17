@@ -9,6 +9,9 @@ developed within the Horizon Europe DIAMOND project. It describes the model’s 
 underlying data sources, methodological approach, sector-specific modules, key assumptions, 
 and provides guidance on how to operate, run, and modify the model.
 
+This documentation describes **GCAM-Europe v8.11.2**, which is based on GCAM-core 8.11. The changes
+introduced since v8.7.1 are listed in the :doc:`releases/release_notes`.
+
 Disclaimer
 ----------
 
@@ -167,3 +170,11 @@ Consortium
    :caption: Limitations & Improvements
 
    limitations/limitations
+
+
+.. toctree::
+   :hidden:
+   :maxdepth: 2
+   :caption: Release Notes
+
+   releases/release_notes
