@@ -16,8 +16,34 @@ This documentation describes the model's structure, data sources, assumptions, a
 
    :bdg-link-primary:`Read the paper <https://gmd.copernicus.org/articles/19/7741/2026/>`
    :bdg-link-secondary:`Preprint and review discussion <https://egusphere.copernicus.org/preprints/2025/egusphere-2025-3546/>`
-   :bdg-ref-secondary:`How to cite <how-to-cite>`
    :bdg-ref-secondary:`Studies using GCAM-Europe <key-references>`
+
+   .. dropdown:: How to cite GCAM-Europe
+      :icon: quote
+      :color: light
+      :class-container: gcam-eu-cite
+
+      If you use GCAM-Europe, please cite:
+
+      Sampedro, J., Horowitz, R., Rodés-Bachs, C., Koasidis, K., and Van de Ven, D.-J., 2026. GCAM-Europe v7.2.0:
+      enhancing policy-relevant climate modelling through spatial and sectoral detail. Geoscientific Model
+      Development 19, 7741–7766. https://doi.org/10.5194/gmd-19-7741-2026
+
+      .. code-block:: bibtex
+
+         @Article{gmd-19-7741-2026,
+           AUTHOR  = {Sampedro, J. and Horowitz, R. and Rod\'es-Bachs, C. and Koasidis, K. and Van de Ven, D.-J.},
+           TITLE   = {GCAM-Europe v7.2.0: enhancing policy-relevant climate modelling through spatial and sectoral detail},
+           JOURNAL = {Geoscientific Model Development},
+           VOLUME  = {19},
+           NUMBER  = {16},
+           PAGES   = {7741--7766},
+           YEAR    = {2026},
+           URL     = {https://gmd.copernicus.org/articles/19/7741/2026/},
+           DOI     = {10.5194/gmd-19-7741-2026}
+         }
+
+      To cite the exact version of the code, see :ref:`how-to-cite`.
 
 .. container:: gcam-eu-banner
 
@@ -121,6 +147,13 @@ listed in* :doc:`about`.
    :caption: Limitations & Improvements
 
    limitations/limitations
+
+.. toctree::
+   :hidden:
+   :maxdepth: 2
+   :caption: References
+
+   references/references
 
 .. toctree::
    :hidden:
