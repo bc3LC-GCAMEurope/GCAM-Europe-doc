@@ -7,6 +7,18 @@ climate and energy policies at country level, while keeping the global consisten
 
 This documentation describes the model's structure, data sources, assumptions, and how to run it.
 
+.. card:: :octicon:`book` Reference paper
+   :class-card: gcam-eu-paper
+
+   Sampedro, J., Horowitz, R., Rodés-Bachs, C., Koasidis, K., and Van de Ven, D.-J. (2026).
+   **GCAM-Europe v7.2.0: enhancing policy-relevant climate modelling through spatial and sectoral detail.**
+   *Geoscientific Model Development*, 19, 7741–7766. https://doi.org/10.5194/gmd-19-7741-2026
+
+   :bdg-link-primary:`Read the paper <https://gmd.copernicus.org/articles/19/7741/2026/>`
+   :bdg-link-secondary:`Preprint and review discussion <https://egusphere.copernicus.org/preprints/2025/egusphere-2025-3546/>`
+   :bdg-ref-secondary:`How to cite <how-to-cite>`
+   :bdg-ref-secondary:`Studies using GCAM-Europe <key-references>`
+
 .. container:: gcam-eu-banner
 
    **Current version: v8.11.3**, based on GCAM-core 8.11. See the :doc:`releases/release_notes` for the changes
@@ -23,7 +35,7 @@ Where to start
       :link: manual/getting_started
       :link-type: doc
 
-      Install the model, generate the input files, run a scenario, and open the results.
+      Download or clone the model, run a scenario, and open the results.
 
    .. grid-item-card:: :octicon:`stack` Model structure
       :link: structure/model_structure

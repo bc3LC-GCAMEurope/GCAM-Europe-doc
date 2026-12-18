@@ -92,6 +92,63 @@ l) **Differences with GCAM-core outside Europe**
 References
 ==========
 
+.. _how-to-cite:
+
+How to cite GCAM-Europe
+-----------------------
+
+If you use GCAM-Europe, please cite the model description paper:
+
+   Sampedro, J., Horowitz, R., Rodés-Bachs, C., Koasidis, K., and Van de Ven, D.-J., 2026. GCAM-Europe v7.2.0:
+   enhancing policy-relevant climate modelling through spatial and sectoral detail. Geoscientific Model Development
+   19, 7741–7766. https://doi.org/10.5194/gmd-19-7741-2026
+
+.. code-block:: bibtex
+
+   @Article{gmd-19-7741-2026,
+     AUTHOR  = {Sampedro, J. and Horowitz, R. and Rod\'es-Bachs, C. and Koasidis, K. and Van de Ven, D.-J.},
+     TITLE   = {GCAM-Europe v7.2.0: enhancing policy-relevant climate modelling through spatial and sectoral detail},
+     JOURNAL = {Geoscientific Model Development},
+     VOLUME  = {19},
+     NUMBER  = {16},
+     PAGES   = {7741--7766},
+     YEAR    = {2026},
+     URL     = {https://gmd.copernicus.org/articles/19/7741/2026/},
+     DOI     = {10.5194/gmd-19-7741-2026}
+   }
+
+The paper describes GCAM-Europe v7.2.0. To refer to the exact version of the code that you used, also cite its
+release, which is archived in Zenodo and linked from the
+`releases page <https://github.com/bc3LC-GCAMEurope/gcam-core/releases>`_. For example, v7.2.0 is archived at
+https://doi.org/10.5281/zenodo.15655568.
+
+.. _key-references:
+
+Key references
+--------------
+
+Studies that use GCAM-Europe as their integrated assessment model:
+
+* Rodés-Bachs, C., Sampedro, J., Amich, M., Nikas, A., Koasidis, K., Belis, C.A., Van de Ven, D.-J., 2026. A
+  socioeconomic assessment of projected health impacts from outdoor air pollution under current European climate
+  policy: a modelling study. The Lancet Regional Health – Europe 67, 101754.
+  https://doi.org/10.1016/j.lanepe.2026.101754
+
+  Emission pathways to 2030 under the national energy and climate plans and the Fit-for-55 package, used to
+  estimate premature deaths related to PM\ :sub:`2.5`.
+
+* Frilingou, N., Van de Ven, D.-J., Sampedro, J., Torné, A., Trutnevyte, E., Horowitz, R., Rodés-Bachs, C.,
+  Koasidis, K., Mittal, S., Xexakis, G., Nikas, A., 2026. Cost-optimal vs. policy-driven scenarios for a
+  decarbonised European energy system. Environmental Research Letters 21, 034023.
+  https://doi.org/10.1088/1748-9326/ae3f45
+
+  Changes in the energy mix and key prices across four scenarios for the European energy system.
+
+Bibliography
+------------
+
+Works cited in this documentation:
+
 Ackerman, F., DeCanio, S.J., Howarth, R.B., Sheeran, K., 2009. Limitations of integrated assessment models of climate change. Climatic Change 95, 297–315. https://doi.org/10.1007/s10584-009-9570-x
 
 Aguiar, A., Chepeliev, M., Corong, E., Mensbrugghe, D. van der, 2022. The Global Trade Analysis Project (GTAP) Data Base: Version 11. Journal of Global Economic Analysis 7. https://doi.org/10.21642/JGEA.070201AF

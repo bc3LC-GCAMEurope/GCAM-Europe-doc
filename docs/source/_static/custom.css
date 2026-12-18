@@ -95,3 +95,8 @@
     text-align: center;
     margin: 1rem 0 1.5rem;
 }
+
+/* Reference paper card on the home page */
+.gcam-eu-paper { border-left: 4px solid #2980b9 !important; background: #f7fafc; margin: 1.2em 0; }
+.gcam-eu-paper .sd-card-body { line-height: 1.55; }
+.gcam-eu-paper .sd-badge { margin: .5em .3em 0 0; font-size: .82em; padding: .4em .7em; }

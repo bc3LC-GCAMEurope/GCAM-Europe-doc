@@ -1,27 +1,49 @@
 Getting started
 ===============
 
-This page takes you from a copy of the repository to the results of the reference scenario. The steps follow the
+This page takes you from getting the model to the results of the reference scenario. The steps follow the
 :ref:`modelling workflow <workflow-overview>`, and each one is described in more detail in the rest of the user
 manual.
 
-.. important::
-
-   The git repository does not include the compiled model (``gcam.exe``), the ``libs/`` folder with the libraries
-   it needs, or the ``run-gcam.bat`` launch script. Use a copy of GCAM-Europe that includes them, or compile the
-   model as described in the `GCAM documentation <https://jgcri.github.io/gcam-doc/gcam-build.html>`_.
-
+.. _gs-get-model:
 
 1. Get the model
 ----------------
 
-Clone the repository and select the version described in this documentation:
+You can get GCAM-Europe in two ways:
 
-.. code-block:: console
+.. tab-set::
 
-   $ git clone https://github.com/bc3LC-GCAMEurope/gcam-core.git
-   $ cd gcam-core
-   $ git checkout gcam-europe-v8.11.3
+   .. tab-item:: Download a release package
+
+      Go to the `GCAM-Europe releases page <https://github.com/bc3LC-GCAMEurope/gcam-core/releases>`_ on GitHub and,
+      under **Assets** of the release you want, download the Windows release package
+      (``gcam-europe-<version>-Windows-Release-Package.zip``, about 400 MB). Unzip it.
+
+      The package is ready to run. It includes the compiled model (``exe/gcam.exe`` and ``exe/run-gcam.bat``), the
+      libraries it needs, the XML input files, and the ModelInterface, so you can go directly to :ref:`gs-run`.
+      Steps 2 and 3 are only needed if you want to change the input data.
+
+      .. note::
+
+         Release packages are published for selected versions. Check that there is one for the version you need: at
+         the time of writing, the latest package is v7.2.0. For the version described in this documentation
+         (v8.11.3), clone the repository if there is no package yet.
+
+   .. tab-item:: Clone the repository
+
+      Clone the repository and select the version described in this documentation:
+
+      .. code-block:: console
+
+         $ git clone https://github.com/bc3LC-GCAMEurope/gcam-core.git
+         $ cd gcam-core
+         $ git checkout gcam-europe-v8.11.3
+
+      The repository contains the source code and the data system, but not the compiled model (``gcam.exe``), the
+      ``libs/`` folder with the libraries it needs, or the ``run-gcam.bat`` launch script. Take them from a release
+      package, or compile the model as described in the
+      `GCAM documentation <https://jgcri.github.io/gcam-doc/gcam-build.html>`_. Then follow steps 2 to 5.
 
 
 2. Set up R
@@ -51,6 +73,8 @@ Run the data system from the same R session:
 The XML input files are written to ``input/gcamdata/xml/``. A complete run of the data system can take a long time.
 Later runs with ``driver_drake()`` only rebuild the parts whose inputs have changed.
 
+
+.. _gs-run:
 
 4. Run a scenario
 -----------------
