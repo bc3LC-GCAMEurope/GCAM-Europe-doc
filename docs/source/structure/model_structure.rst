@@ -34,12 +34,18 @@ The core GCAM framework consists of several tightly coupled components:
 * Emissions
 * Climate
 
-.. figure:: ../_static/Overview_of_GCAM_modelling_framework.png
-   :width: 85%
-   :target: ../_static/Overview_of_GCAM_modelling_framework.png
-   :align: center
+.. only:: html
 
-   Overview of the GCAM modelling framework.
+   .. raw:: html
+      :file: ../_static/gcam_systems.html
+
+.. only:: not html
+
+   .. figure:: ../_static/Overview_of_GCAM_modelling_framework.png
+      :width: 85%
+      :align: center
+
+      Overview of the GCAM modelling framework.
 
 Further information on the global GCAM framework is available in the official
 documentation:

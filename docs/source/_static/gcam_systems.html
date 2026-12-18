@@ -1,0 +1,96 @@
+<div class="gcam-sys">
+<style>
+.gcam-sys{max-width:600px;margin:1.2em auto .4em;position:relative;font-family:inherit}
+.gcam-sys svg{width:100%;height:auto;display:block;overflow:visible}
+.gcam-sys .edge{fill:none;stroke-width:3.2;stroke-linecap:round;opacity:.75;transition:opacity .18s,stroke-width .18s}
+.gcam-sys .node circle.ring{fill:#fff;stroke-width:7;transition:stroke-width .18s}
+.gcam-sys .node .ico{transition:transform .18s}
+.gcam-sys .node text{font-weight:700;font-size:13.5px;text-anchor:middle;pointer-events:none}
+.gcam-sys .node,.gcam-sys .hub{cursor:pointer;outline:none;transition:opacity .18s}
+.gcam-sys .hub circle{fill:#2b3e50;transition:fill .18s}
+.gcam-sys .hub text{fill:#fff;text-anchor:middle;pointer-events:none}
+.gcam-sys.focus .edge{opacity:.08}
+.gcam-sys.focus .edge.on{opacity:1;stroke-width:5}
+.gcam-sys.focus .node{opacity:.35}
+.gcam-sys.focus .node.on{opacity:1}
+.gcam-sys .node.on circle.ring{stroke-width:10}
+.gcam-sys.focus .hub{opacity:.5}
+.gcam-sys.all .hub{opacity:1}
+.gcam-sys .hub:hover circle,.gcam-sys .hub:focus circle{fill:#3b8ec2}
+.gcam-sys .node:focus-visible circle.ring,.gcam-sys .hub:focus-visible circle{stroke:#f2c230;stroke-width:4}
+.gcam-sys .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #cfd8df;border-radius:6px;padding:.35em .6em;font-size:.8em;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;white-space:nowrap;z-index:2;color:#2b3e50}
+.gcam-sys .tip span{color:#6b7781}
+.gcam-sys .cap{text-align:center;font-size:.9em;color:#404040;margin:.3em 1em 0;line-height:1.45}
+.gcam-sys .cap i{font-style:italic}
+</style>
+<svg viewBox="-20 -20 680 650" role="img" aria-label="The six interacting systems represented in GCAM. Each system links to its page in the GCAM documentation."></svg>
+<div class="tip"></div>
+<p class="cap"><i>Overview of the GCAM modelling framework (adapted from JGCRI). Hover over a system to highlight its interactions, and click it to open its page in the GCAM documentation. The centre links to the documentation home page.</i></p>
+<script>
+(function(){
+const BASE='https://jgcri.github.io/gcam-doc/';
+const N=[
+ {id:'energy',label:['Energy'],color:'#1f3c8f',url:'supply_energy.html',ico:'bolt'},
+ {id:'water',label:['Water'],color:'#1b8db3',url:'supply_water.html',ico:'drop'},
+ {id:'land',label:['Land'],color:'#b5472a',url:'land.html',ico:'field'},
+ {id:'socio',label:['Socio-','economics'],color:'#8e1d5c',url:'economy.html',ico:'people'},
+ {id:'atmos',label:['Atmosphere /','Ocean'],color:'#6f9a1f',url:'hector.html',ico:'cloud'},
+ {id:'minerals',label:['Minerals &','Materials'],color:'#6d6e71',url:'demand_energy.html',ico:'cube'}
+];
+const ICONS={
+ bolt:'<path d="M13.5 1.5 4 13.5h6.5L9 22.5l10-12.5h-6.5z" fill="currentColor"/>',
+ drop:'<path d="M12 2.2S5 10.3 5 15a7 7 0 0 0 14 0c0-4.7-7-12.8-7-12.8z" fill="currentColor"/><path d="M9 15.5a3 3 0 0 0 3 3" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+ field:'<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="17.5" cy="5.5" r="2.4" fill="currentColor" stroke="none"/><path d="M2 12.5c4-2 8-2.6 10-2.6s6 .6 10 2.6"/><path d="M2 21.5h20M4.5 21.5 8 13.4M10.3 21.5l1.2-11.4M15.8 21.5l-1.6-11.2M20.2 21.5l-3.8-9"/></g>',
+ people:'<g fill="currentColor"><circle cx="12" cy="6.3" r="3"/><path d="M6.5 17.5a5.5 5.5 0 0 1 11 0v1H6.5z"/><circle cx="5.2" cy="9" r="2.3"/><path d="M.8 18.5a4.4 4.4 0 0 1 5.3-4.3 7 7 0 0 0-1.2 4.3z"/><circle cx="18.8" cy="9" r="2.3"/><path d="M23.2 18.5a4.4 4.4 0 0 0-5.3-4.3 7 7 0 0 1 1.2 4.3z"/></g>',
+ cloud:'<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 3v1.6M3.2 8H4.8M4.6 4.6l1.1 1.1M11.4 4.6l-1.1 1.1"/><path d="M5.6 11.3A3.3 3.3 0 1 1 11 7.9"/></g><path d="M7.5 20.5h10a4 4 0 0 0 .4-8 5.3 5.3 0 0 0-10.2 1.4A3.3 3.3 0 0 0 7.5 20.5z" fill="currentColor"/>',
+ cube:'<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/></g>'
+};
+const root=document.currentScript.parentElement, svg=root.querySelector('svg'), tip=root.querySelector('.tip');
+const ns='http://www.w3.org/2000/svg', C={x:320,y:305}, R=225, RN=62, RH=58;
+const el=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+N.forEach((n,i)=>{const a=(-90+60*i)*Math.PI/180;n.x=C.x+R*Math.cos(a);n.y=C.y+R*Math.sin(a);});
+const defs=el('defs',{});svg.appendChild(defs);
+const mk=el('marker',{id:'gsarr',viewBox:'0 0 10 10',refX:'7',refY:'5',markerWidth:'4.2',markerHeight:'4.2',orient:'auto-start-reverse',markerUnits:'strokeWidth'});
+mk.appendChild(el('path',{d:'M0 0L10 5L0 10z',fill:'#7b8794'}));defs.appendChild(mk);
+const gE=el('g',{}),gN=el('g',{});svg.appendChild(gE);svg.appendChild(gN);
+const edges=[];let flip=0;
+for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){
+  const a=N[i],b=N[j],k=Math.min(j-i,6-(j-i));
+  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;let cx,cy;
+  if(k===1){const dx=mx-C.x,dy=my-C.y,l=Math.hypot(dx,dy);cx=mx+dx/l*26;cy=my+dy/l*26;}
+  else if(k===2){const dx=mx-C.x,dy=my-C.y,l=Math.hypot(dx,dy);cx=mx-dx/l*18;cy=my-dy/l*18;}
+  else{const px=-(b.y-a.y),py=b.x-a.x,l=Math.hypot(px,py),s=(flip++%2?1:-1)*165;cx=C.x+px/l*s;cy=C.y+py/l*s;}
+  const p=(n,r)=>{const dx=cx-n.x,dy=cy-n.y,l=Math.hypot(dx,dy);return [n.x+dx/l*r,n.y+dy/l*r]};
+  const [x1,y1]=p(a,RN+9),[x2,y2]=p(b,RN+9);
+  const gid='gsg'+i+j,g=el('linearGradient',{id:gid,gradientUnits:'userSpaceOnUse',x1,y1,x2,y2});
+  g.appendChild(el('stop',{offset:'0','stop-color':a.color}));g.appendChild(el('stop',{offset:'1','stop-color':b.color}));defs.appendChild(g);
+  const e=el('path',{class:'edge',d:`M${x1} ${y1}Q${cx} ${cy} ${x2} ${y2}`,stroke:`url(#${gid})`,'marker-start':'url(#gsarr)','marker-end':'url(#gsarr)'});
+  gE.appendChild(e);edges.push({e,a:a.id,b:b.id});
+}
+const nodes={};
+function focus(id){root.classList.add('focus');root.classList.toggle('all',id==='hub');
+  edges.forEach(d=>d.e.classList.toggle('on',id==='hub'||d.a===id||d.b===id));
+  N.forEach(n=>nodes[n.id].classList.toggle('on',id==='hub'||n.id===id||edges.some(d=>(d.a===id&&d.b===n.id)||(d.b===id&&d.a===n.id))));}
+function blur(){root.classList.remove('focus','all');edges.forEach(d=>d.e.classList.remove('on'));N.forEach(n=>nodes[n.id].classList.remove('on'));tip.style.display='none';}
+function showTip(ev,html){const b=root.getBoundingClientRect();tip.innerHTML=html;tip.style.display='block';
+  let x=ev.clientX-b.left+14,y=ev.clientY-b.top+14;if(x+tip.offsetWidth>b.width)x=ev.clientX-b.left-tip.offsetWidth-10;x=Math.max(0,Math.min(x,b.width-tip.offsetWidth));tip.style.left=x+'px';tip.style.top=y+'px';}
+function wire(g,id,label,url){
+  g.addEventListener('mouseenter',()=>focus(id));g.addEventListener('focus',()=>focus(id));
+  g.addEventListener('mouseleave',blur);g.addEventListener('blur',blur);
+  g.addEventListener('mousemove',ev=>showTip(ev,'<b>'+label+'</b><br><span>Open in the GCAM documentation &#8599;</span>'));
+}
+N.forEach(n=>{
+  const a=el('a',{href:BASE+n.url,target:'_blank',rel:'noopener'});
+  const g=el('g',{class:'node',tabindex:'0','aria-label':n.label.join(' ')+': GCAM documentation'});
+  g.appendChild(el('circle',{class:'ring',cx:n.x,cy:n.y,r:RN,stroke:n.color}));
+  const ic=el('g',{class:'ico',color:n.color,transform:`translate(${n.x-17} ${n.y-(n.label.length>1?42:34)}) scale(1.42)`});ic.innerHTML=ICONS[n.ico];g.appendChild(ic);
+  n.label.forEach((t,k)=>{const tx=el('text',{x:n.x,y:n.y+(n.label.length>1?14:20)+k*15,fill:n.color});tx.textContent=t;g.appendChild(tx);});
+  a.appendChild(g);gN.appendChild(a);nodes[n.id]=g;wire(g,n.id,n.label.join(' ').replace('- ','-'),n.url);
+});
+const ha=el('a',{href:BASE+'index.html',target:'_blank',rel:'noopener'}),h=el('g',{class:'hub',tabindex:'0','aria-label':'GCAM documentation home'});
+h.appendChild(el('circle',{cx:C.x,cy:C.y,r:RH}));
+[['GCAM',20,-4,700],['documentation',11.5,15,400]].forEach(([t,s,dy,w])=>{const tx=el('text',{x:C.x,y:C.y+dy,'font-size':s,'font-weight':w});tx.textContent=t;h.appendChild(tx)});
+ha.appendChild(h);gN.appendChild(ha);wire(h,'hub','GCAM documentation (home)');
+})();
+</script>
+</div>
