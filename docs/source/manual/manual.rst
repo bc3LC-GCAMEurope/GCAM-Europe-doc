@@ -143,8 +143,12 @@ Three GCAM-Europe configuration files are provided in ``exe/``:
        ``output/database_basexdb_diamond``
 
 To run one of them, use it as the ``configuration.xml`` file read by
-``run-gcam.bat``. The other configuration files in ``exe/`` belong to GCAM-core
-and are not maintained for GCAM-Europe.
+``run-gcam.bat``, or pass it to the model with ``gcam.exe -C <file>``.
+
+.. note::
+
+   The other configuration files in ``exe/`` belong to GCAM-core and are not
+   maintained for GCAM-Europe.
 
 The three scenarios share the following settings:
 
@@ -208,10 +212,33 @@ required internally by GCAM.
 Users working with the distributed release normally do not need to modify these
 directories.
 
+.. _workflow-overview:
+
 Workflow overview
 =================
 
 The GCAM-Europe modelling workflow consists of three main stages.
+
+.. mermaid::
+   :caption: Modelling workflow of GCAM-Europe.
+
+   flowchart TB
+       subgraph S1["1. Data preparation"]
+           direction LR
+           RAW["Raw data<br/>Eurostat, JRC, IEA, ..."] --> GD["gcamdata (R)"] --> XML["XML input files<br/>input/gcamdata/xml"]
+       end
+       subgraph S2["2. Model execution"]
+           direction LR
+           CFG["Configuration file<br/>exe/configuration_eur_*.xml"] --> GCAM["GCAM-Europe (C++)<br/>gcam.exe"] --> DB["Output database<br/>output/database_basexdb"]
+       end
+       subgraph S3["3. Output analysis"]
+           direction LR
+           MI["ModelInterface"]
+           RP["rgcam / gcamreader"]
+           GR["gcamreport<br/>IAMC format"]
+       end
+       XML --> CFG
+       DB --> MI & RP & GR
 
 
 1. **Data preparation**

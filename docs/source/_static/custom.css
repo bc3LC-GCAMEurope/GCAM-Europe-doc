@@ -1,5 +1,97 @@
+/* GCAM-Europe documentation: small adjustments to the Read the Docs theme */
+
+/* Colours used below */
+:root {
+    --gcam-eu-blue: #1f5f8b;
+    --gcam-eu-blue-light: #e8f1f8;
+    --gcam-eu-border: #d8e0e6;
+}
+
 /* Wrap long text inside tables (the Read the Docs theme disables wrapping by default) */
 .wy-table-responsive table td,
 .wy-table-responsive table th {
     white-space: normal;
+}
+
+/* Inline code: neutral colour instead of red, so that file names do not dominate the text */
+.rst-content code.literal,
+.rst-content tt.literal {
+    color: #2b3e50;
+    background: #f3f5f7;
+    border: 1px solid var(--gcam-eu-border);
+    border-radius: 3px;
+    padding: 1px 4px;
+    font-size: 85%;
+}
+.rst-content a code.literal {
+    color: inherit;
+}
+
+/* Logo: rounded corners, so that its white background fits the sidebar */
+.wy-side-nav-search .wy-dropdown > a img.logo,
+.wy-side-nav-search > a img.logo {
+    border-radius: 6px;
+    padding: 4px;
+    background: #ffffff;
+}
+
+/* Figures: light frame and pointer, as they open the full-size image */
+.rst-content figure img,
+.rst-content div.figure img {
+    border: 1px solid var(--gcam-eu-border);
+    border-radius: 4px;
+    cursor: zoom-in;
+}
+.rst-content figure figcaption,
+.rst-content div.figure p.caption {
+    font-size: 90%;
+    color: #555;
+}
+
+/* Cards of the home page */
+.sd-card {
+    border-color: var(--gcam-eu-border);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.sd-card:hover {
+    box-shadow: 0 4px 14px rgba(31, 95, 139, 0.15) !important;
+    transform: translateY(-2px);
+}
+.sd-card-title {
+    color: var(--gcam-eu-blue);
+}
+
+/* Key figures of the home page */
+.gcam-eu-stat .sd-card-body {
+    text-align: center;
+    padding: 0.8rem 0.4rem;
+}
+.gcam-eu-stat .sd-card-title {
+    font-size: 1.9rem;
+    margin-bottom: 0.1rem;
+}
+.gcam-eu-stat .sd-card-text {
+    font-size: 0.85rem;
+    color: #555;
+}
+.gcam-eu-stat:hover {
+    transform: none;
+}
+
+/* Banner of the home page */
+.gcam-eu-banner {
+    background: var(--gcam-eu-blue-light);
+    border-left: 4px solid var(--gcam-eu-blue);
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0 4px 4px 0;
+}
+.gcam-eu-banner p:last-child {
+    margin-bottom: 0;
+}
+
+/* Diagrams */
+.rst-content .mermaid {
+    text-align: center;
+    margin: 1rem 0 1.5rem;
 }

@@ -10,7 +10,7 @@ This page describes the two main data updates of GCAM-Europe with respect to GCA
 * :ref:`Energy balances <balance-updates>`
 
 The structural extensions of GCAM-Europe, such as the country-level regions and the electricity load segments, are
-described in :doc:`model_structure`.
+described in :doc:`model_structure`, and the electricity sector in :doc:`electricity`.
 
 
 .. _cost-updates:
@@ -97,8 +97,11 @@ Energy balances
 GCAM-core is calibrated to the IEA energy balances. GCAM-Europe uses the Eurostat balances for the 37 European
 countries covered by Eurostat. Belarus and Switzerland keep the IEA data.
 
-In v8.11.3, the Eurostat data are updated to the releases available in 2026. The balances include data up to 2024, but
-the model only uses them up to 2021, the final calibration year.
+In v8.11.3, the Eurostat data are updated to the releases available in 2026.
+
+.. note::
+
+   The balances include data up to 2024, but the model only uses them up to 2021, the final calibration year.
 
 .. list-table::
    :header-rows: 1

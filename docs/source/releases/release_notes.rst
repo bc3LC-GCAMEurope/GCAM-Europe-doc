@@ -63,8 +63,11 @@ Upgrading from v8.7.1
   replace any reference to ``cal_broyden_config_diamond.xml`` with ``cal_broyden_config.xml``.
 * **Update custom policy files and queries** that refer to ``wind_offshore`` or to the Generation III nuclear
   technology, as both have been replaced by new technologies.
-* **Do not mix results from different versions.** Electricity costs, energy balances, land-use emissions, and air
-  pollutant emissions are not directly comparable with those of v8.7.1.
+
+.. warning::
+
+   **Do not mix results from different versions.** Electricity costs, energy balances, land-use emissions, and air
+   pollutant emissions are not directly comparable with those of v8.7.1.
 
 
 v8.11.3
