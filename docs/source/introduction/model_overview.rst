@@ -51,7 +51,12 @@ Spatial and temporal resolution
 The model operates at high spatial resolution for Europe, where each of the 39 countries is represented
 as an individual region. The rest of the world is represented using the original GCAM regional structure.
 
-Temporal dynamics are represented in five-year time steps from 1990 to 2100. This allows the model to
+The model distinguishes two types of periods:
+
+- **Calibration periods:** 1975, 1990, 2005, 2010, 2015, and 2021
+- **Projection periods:** 2025 to 2100, in five-year time steps
+
+This allows the model to
 capture long-term structural transitions in energy systems, land use, and emissions pathways.
 
 

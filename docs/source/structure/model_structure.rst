@@ -9,8 +9,9 @@ model (IAM) developed to explore long-term interactions between human and Earth
 systems under alternative socioeconomic, technological, and policy assumptions.
 Rather than predicting the future, GCAM evaluates *what-if* scenarios,
 supporting analyses of energy systems, land use, water resources, emissions,
-economic development, and climate change over the period 1990--2100 in
-five-year time steps.
+economic development, and climate change. The model is calibrated to historical
+years up to 2021 and produces projections from 2025 to 2100 in five-year time
+steps.
 
 GCAM represents the coupled evolution of multiple sectors within a
 recursive-dynamic partial-equilibrium framework. Market prices are determined
@@ -357,10 +358,16 @@ To use another rule, change ``hp_model`` in
 Food system
 ^^^^^^^^^^^
 
-Food demand is represented across household income deciles, allowing the model
-to capture heterogeneous consumption patterns and distributional impacts across
-different socioeconomic groups rather than relying on a single representative
-consumer.
+By default, food demand is represented by a single consumer per region, as in
+GCAM-core.
+
+Optionally, food demand can be represented across household income deciles, which
+allows the model to capture heterogeneous consumption patterns and distributional
+impacts across socioeconomic groups. This option is not active in any of the
+scenarios provided. To activate it, edit the configuration file:
+
+1. Comment out the line that loads ``ag_an_demand_input.xml``.
+2. Uncomment the line that loads ``ag_an_demand_input_multiple_consumers.xml``.
 
 
 Commodity trade

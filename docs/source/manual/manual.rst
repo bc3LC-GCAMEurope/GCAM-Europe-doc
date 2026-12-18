@@ -15,7 +15,11 @@ software is only required for specific tasks within the modelling workflow.
 
 The following software components are used:
 
-- **R**, required to run the data system that prepares the model input data.
+- **R**, required to run the data system that prepares the model input data. Use
+  **R 4.4.0**, the version defined in ``input/gcamdata/renv.lock``. The R
+  packages listed in this file can be installed with ``renv::restore()``. The
+  ``nloptr`` package, used to calibrate the electricity load segments, is not
+  included and must be installed separately.
 - **gcamdata**, the R package responsible for reading the raw input datasets,
   processing them, and generating the XML files used by GCAM.
 - **Java Runtime Environment (JRE)**, required to run the GCAM
@@ -67,7 +71,7 @@ corresponding to different stages of the modelling workflow.
    exe/
    input/
    output/
-   ModelInterface/
+      modelinterface/
    libs/
    cvs/
    util/
@@ -96,7 +100,7 @@ simulation engine.
 
 The ``exe`` directory contains the executable version of GCAM-Europe.
 
-Model simulations should be launched using ``run_gcam.bat``, which executes
+Model simulations should be launched using ``run-gcam.bat``, which executes
 GCAM with the appropriate configuration. The executable itself
 (``gcam.exe``) is normally not run directly.
 
@@ -139,7 +143,7 @@ Three GCAM-Europe configuration files are provided in ``exe/``:
        ``output/database_basexdb_diamond``
 
 To run one of them, use it as the ``configuration.xml`` file read by
-``run_gcam.bat``. The other configuration files in ``exe/`` belong to GCAM-core
+``run-gcam.bat``. The other configuration files in ``exe/`` belong to GCAM-core
 and are not maintained for GCAM-Europe.
 
 The three scenarios share the following settings:
@@ -186,10 +190,10 @@ destination can be modified through ``configuration.xml``.
 This directory also contains the XML query files used by the GCAM
 ``ModelInterface`` to retrieve specific information from the output database.
 
-``ModelInterface/``
--------------------
+``output/modelinterface/``
+--------------------------
 
-The ``ModelInterface`` directory contains the Java-based graphical interface
+The ``output/modelinterface`` directory contains the Java-based graphical interface
 used to inspect GCAM output databases.
 
 The software allows users to execute predefined XML queries, explore simulation

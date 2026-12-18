@@ -63,7 +63,8 @@ temporal variability in supply and demand.
 Model dynamics and outputs
 --------------------------
 
-GCAM-Europe operates over the period 1990–2100 in five-year time steps. The model simulates the
+GCAM-Europe is calibrated to 1975, 1990, 2005, 2010, 2015, and 2021, and produces projections from 2025 to
+2100 in five-year time steps. The model simulates the
 evolution of energy systems, land use, water use, and economic activity under exogenous assumptions
 regarding population, economic growth, technological change, and policy constraints.
 
