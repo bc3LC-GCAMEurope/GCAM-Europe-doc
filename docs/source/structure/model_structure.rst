@@ -102,6 +102,38 @@ the global interactions represented by the original GCAM framework.
 
    Regional representation implemented in GCAM-Europe.
 
+.. _region-map:
+
+The interactive map below shows the European regions of GCAM-Europe, coloured by
+the electricity grid region to which they belong. Click a region to see the
+input data that the model uses for it in the base year (2021): population, GDP,
+electricity production by technology and electricity trade. Each region also
+shows the source of its energy balance in every historical year.
+
+.. only:: html
+
+   .. raw:: html
+      :file: ../_static/region_map.html
+
+The energy balances of the European regions come from Eurostat (``nrg_bal_c``)
+from 1990 onwards. The IEA World Energy Balances, processed by the GCAM-core
+data system, are used in the following cases:
+
+* years before 1990, for all regions;
+* years in which a country of the region has no Eurostat data. For example, the
+  United Kingdom uses the IEA for 2020 and 2021, Ukraine for 2021, Bosnia and
+  Herzegovina before 2014, Moldova before 2010, and Serbia and Montenegro before
+  2005;
+* countries that are not in the Eurostat energy balance (Switzerland and
+  Belarus), for all years.
+
+.. note::
+
+   The values in the map are input data, not model results. The electricity
+   values for Eurostat countries are the gross electricity production in the
+   Eurostat energy balance, which can differ slightly from the calibrated output
+   of the model. The map is generated with ``docs/tools/region_map``.
+
 
 Regional data integration
 ^^^^^^^^^^^^^^^^^^^^^^^^^

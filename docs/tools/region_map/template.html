@@ -1,0 +1,119 @@
+<div class="gcam-eu-map">
+<style>
+.gcam-eu-map{container-type:inline-size;position:relative;margin:1.5em 0;font-size:15px;line-height:1.4;color:#2b3e50}
+.gcam-eu-map .wrap{display:flex;flex-direction:column;gap:14px}
+.gcam-eu-map .cols{display:grid;grid-template-columns:1fr;column-gap:26px}
+@container (min-width:600px) and (max-width:999px){.gcam-eu-map .cols{grid-template-columns:1fr 1fr}}
+@container (min-width:1000px){.gcam-eu-map .wrap{flex-direction:row;align-items:flex-start}.gcam-eu-map .panel{flex:0 0 300px;align-self:stretch}}
+.gcam-eu-map .mapcol{flex:1 1 auto;min-width:0;position:relative}
+.gcam-eu-map svg{width:100%;height:auto;display:block;background:#f4f8fb;border:1px solid #dfe5ea;border-radius:8px}
+.gcam-eu-map path{stroke:#fff;stroke-width:.7;transition:opacity .15s;cursor:pointer}
+.gcam-eu-map path.row{fill:#e3e7ea}
+.gcam-eu-map path.nogrid{fill:#b9c3cc}
+.gcam-eu-map path.hl{stroke:#1f2d3a;stroke-width:1.4}
+.gcam-eu-map path.sel{stroke:#1f2d3a;stroke-width:2.2}
+.gcam-eu-map.dim path.eu:not(.on){opacity:.25}
+.gcam-eu-map .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #cfd8df;border-radius:6px;padding:.4em .65em;font-size:.82em;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;white-space:nowrap;z-index:2}
+.gcam-eu-map .chip{display:inline-block;padding:0 .45em;border-radius:3px;color:#fff;font-size:.85em}
+.gcam-eu-map .legend{display:flex;flex-wrap:wrap;gap:.3em .8em;margin:.6em 0 0;font-size:.82em}
+.gcam-eu-map .legend span{display:inline-flex;align-items:center;gap:.35em;cursor:pointer;padding:.1em .3em;border-radius:4px}
+.gcam-eu-map .legend span:hover{background:#eef2f5}
+.gcam-eu-map .legend i{width:.9em;height:.9em;border-radius:2px;display:inline-block}
+.gcam-eu-map .panel{border:1px solid #dfe5ea;border-radius:8px;background:#fff;padding:14px 16px;font-size:.88em;position:relative}
+.gcam-eu-map .panel h4{margin:0 0 .2em;font-size:1.2em;border:0;padding:0}
+.gcam-eu-map .panel .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:1.2em;color:#8a97a3;cursor:pointer}
+.gcam-eu-map .tag{display:inline-block;font-size:.72em;text-transform:uppercase;letter-spacing:.04em;color:#5d6d7a;background:#eef2f5;border-radius:3px;padding:.15em .5em;margin:.5em 0 .3em}
+.gcam-eu-map .muted{color:#6b7781}
+.gcam-eu-map .sec{margin-top:.9em}
+.gcam-eu-map .sec>b{display:block;font-size:.8em;text-transform:uppercase;letter-spacing:.04em;color:#5d6d7a;margin-bottom:.3em}
+.gcam-eu-map table.kv{width:100%;border-collapse:collapse;margin:0}
+.gcam-eu-map table.kv td{padding:.12em 0;border:0;background:none!important;white-space:normal}
+.gcam-eu-map table.kv td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.gcam-eu-map .bar{display:flex;height:12px;border-radius:3px;overflow:hidden;margin:.35em 0 .45em;background:#eef2f5}
+.gcam-eu-map .bar div{height:100%}
+.gcam-eu-map .mix td:first-child i{display:inline-block;width:.75em;height:.75em;border-radius:2px;margin-right:.35em;vertical-align:-1px}
+.gcam-eu-map .src{margin-top:1em;font-size:.78em;color:#6b7781;border-top:1px solid #eef2f5;padding-top:.6em}
+.gcam-eu-map .tl{display:flex;height:9px;border-radius:3px;overflow:hidden;margin:.35em 0 .15em}
+.gcam-eu-map .tl div{height:100%}
+.gcam-eu-map .tlax{display:flex;justify-content:space-between;font-size:.74em;color:#8a97a3;position:relative}
+.gcam-eu-map .srcrow{display:flex;gap:.4em;align-items:baseline;margin:.15em 0;font-size:.95em}
+.gcam-eu-map .srcrow i{flex:none;width:.75em;height:.75em;border-radius:2px;display:inline-block}
+.gcam-eu-map .gmhint{color:#6b7781;margin-top:.2em}
+</style>
+<div class="wrap">
+ <div class="mapcol">
+  <svg viewBox="0 0 __W__ __H__" role="img" aria-label="Map of GCAM-Europe regions and electricity grid regions"></svg>
+  <div class="tip"></div>
+  <div class="legend"></div>
+ </div>
+ <div class="panel"></div>
+</div>
+<script>
+(function(){
+const D=__DATA__, I=__INPUTS__, LINK=__LINKS__;
+const C={"Iberian_Peninsula":"#e69f00","British_Isles":"#c0392b","Central_Western_Europe":"#3b8ec2","Northern_Europe":"#7fc6a4","Appenine_Peninsula":"#8e44ad","Central_Eastern_Europe":"#1b7f4a","South_Eastern_Europe":"#d98c5f","Ukraine_Moldova":"#c4a35a"};
+const F=[["nuclear","Nuclear","#8e6bbf"],["coal","Coal and lignite","#555b61"],["gas","Natural gas","#e08a3c"],["oil","Oil","#a0522d"],["hydro","Hydro","#2f7fc1"],["wind","Wind","#5bc0de"],["solar","Solar","#f2c230"],["bio","Bioenergy and waste","#6aa84f"],["other","Other","#c7ccd1"]];
+const root=document.currentScript.parentElement, svg=root.querySelector('svg'), tip=root.querySelector('.tip'), leg=root.querySelector('.legend'), panel=root.querySelector('.panel');
+const ns='http://www.w3.org/2000/svg', lab=s=>s.replace(/_/g,' ').replace('Appenine','Apennine');
+const fmt=(v,d=1)=>v.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const chip=g=>'<span class="chip" style="background:'+C[g]+'">'+lab(g)+'</span>';
+const intro='<h4>GCAM-Europe regions</h4><div class="gmhint">Click a region on the map to see the input data that GCAM-Europe uses for it in the base year (__Y1__).</div><div class="sec"><b>On the map</b>Colours show the 8 electricity grid regions. Regions in grey-blue are European regions without a grid region. Click a colour in the legend to highlight a grid region.</div>';
+const SC={E:['Eurostat','#3f6e9a'],I:['IEA','#e3a33b']};
+const range=(a,b)=>a===b?String(a):a+'\u2013'+b;
+function sources(d){
+  const s=d.src, Y0=__Y0__, Y1=__Y1__; let h='<div class="sec"><b>Data sources</b>';
+  if(s){h+='<div class="muted" style="font-size:.92em">Energy balance, historical years '+Y0+'\u2013'+Y1+':</div><div class="tl">';
+    s.forEach(p=>{h+='<div title="'+SC[p[2]][0]+' '+range(p[0],p[1])+'" style="width:'+(100*(p[1]-p[0]+1)/(Y1-Y0+1))+'%;background:'+SC[p[2]][1]+'"></div>'});
+    h+='</div><div class="tlax"><span>'+Y0+'</span><span>'+Y1+'</span></div>';
+    ['E','I'].forEach(k=>{const ps=s.filter(p=>p[2]===k);if(ps.length)h+='<div class="srcrow"><i style="background:'+SC[k][1]+'"></i><span><b style="display:inline;font-size:1em;text-transform:none;letter-spacing:0;color:inherit">'+(k==='E'?'Eurostat':'IEA')+'</b> '+ps.map(p=>range(p[0],p[1])).join(', ')+'</span></div>'});
+    if(d.el)h+='<div class="muted" style="font-size:.9em;margin-top:.3em">Electricity values shown for '+Y1+': '+(d.elsrc==='I'?'IEA World Energy Balances, through the GCAM-core energy balance in gcamdata.':'Eurostat energy balance <code>nrg_bal_c</code> (gross electricity production and trade).')+'</div>';
+  }
+  h+='<div class="src">'+(d.src?'':'Outside Europe, energy data come from the IEA World Energy Balances through GCAM-core. ')+'Population and GDP: GCAM-Europe socioeconomic input files (GDP in 1990 US$, market exchange rates).'+(d.off>=0.1?' Offshore wind share: Eurostat and national data.':'')+' All values are input data, not model results.</div></div>';
+  return h;
+}
+function show(r){
+  const d=I[r.key]||{};let h='<button class="x" title="Close">&times;</button><h4>'+r.name+'</h4>';
+  if(r.eu)h+=r.grid?chip(r.grid):'<span class="chip" style="background:#8f9ba6">No grid region</span>';
+  else h+='<span class="muted">Non-European GCAM region</span>';
+  h+='<br><span class="tag">Input data &middot; base year __Y1__</span>';
+  if(r.countries.length>1||r.countries[0]!==r.name)h+='<div class="muted" style="font-size:.9em">Includes: '+r.countries.join(', ')+'</div>';
+  h+='<div class="cols"><div>';
+  if(d.pop){h+='<div class="sec"><b>Socioeconomics</b><table class="kv"><tr><td>Population</td><td>'+(d.pop>=10000?fmt(d.pop/1000,1):fmt(d.pop/1000,2))+' million</td></tr><tr><td>GDP</td><td>'+fmt(d.gdp/1000,0)+' bn 1990 US$</td></tr><tr><td>GDP per capita</td><td>'+fmt(d.gdp/d.pop,1)+' k 1990 US$</td></tr></table></div>';}
+  if(r.eu){
+    const e=d.el;h+='<div class="sec"><b>Electricity</b>';
+    if(e){const s=F.slice(0,8).reduce((a,f)=>a+(e[f[0]]||0),0);e.other=Math.max(0,e.total-s);
+      h+='<table class="kv"><tr><td>'+(d.elsrc==='I'?'Electricity output':'Gross production')+'</td><td>'+fmt(e.total,1)+' TWh</td></tr></table><div class="bar">';
+      F.forEach(f=>{const v=e[f[0]]||0;if(v>0)h+='<div title="'+f[1]+'" style="width:'+(100*v/e.total)+'%;background:'+f[2]+'"></div>'});
+      h+='</div><table class="kv mix">';
+      F.forEach(f=>{const v=e[f[0]]||0;if(v/e.total>=0.005)h+='<tr><td><i style="background:'+f[2]+'"></i>'+f[1]+'</td><td>'+fmt(v,1)+' TWh &middot; '+fmt(100*v/e.total,0)+'%</td></tr>'});
+      h+='</table>';if(e.imp!==undefined){const n=e.imp-e.exp;h+='<table class="kv" style="margin-top:.4em"><tr><td>Net imports</td><td>'+(n>=0?'':'&minus;')+fmt(Math.abs(n),1)+' TWh</td></tr></table>';}
+    } else h+='<div class="muted">No electricity data available for this region.</div>';
+    if(d.off>=0.1)h+='<table class="kv" style="margin-top:.2em"><tr><td>Offshore share of wind output</td><td>'+fmt(d.off,1)+'%</td></tr></table>';
+    h+='</div></div><div><div class="sec"><b>Model structure</b>'+(r.grid?'Electricity in the <strong>'+lab(r.grid)+'</strong> grid region, with 4 load segments (base, intermediate, sub-peak, peak) and grid storage.':'Standard, non-segmented GCAM electricity sector.')+' <a href="'+LINK+'">More on electricity</a></div>';
+    h+=sources(d)+'</div></div>';
+  } else h+='</div><div>'+sources(d)+'</div></div>';
+  panel.innerHTML=h;panel.querySelector('.x').onclick=()=>{selP&&selP.classList.remove('sel');selP=null;panel.innerHTML=intro};
+}
+panel.innerHTML=intro;
+D.regions.sort((a,b)=>a.eu-b.eu);
+const els=[];let selP=null;
+D.regions.forEach(r=>{const p=document.createElementNS(ns,'path');p.setAttribute('d',r.d);
+  if(!r.eu)p.classList.add('row');else{p.classList.add('eu');if(r.grid)p.style.fill=C[r.grid];else p.classList.add('nogrid');}
+  p.addEventListener('mousemove',e=>{const b=root.querySelector('.mapcol').getBoundingClientRect();
+    tip.innerHTML='<b>'+r.name+'</b>'+(r.eu?' &nbsp;'+(r.grid?chip(r.grid):'<span class="muted">no grid region</span>'):'');tip.style.display='block';
+    let x=e.clientX-b.left+14,y=e.clientY-b.top+14;if(x+tip.offsetWidth>b.width)x=e.clientX-b.left-tip.offsetWidth-10;tip.style.left=x+'px';tip.style.top=y+'px';
+    p.classList.add('hl');svg.appendChild(p);if(selP)svg.appendChild(selP);});
+  p.addEventListener('mouseleave',()=>{tip.style.display='none';p.classList.remove('hl')});
+  p.addEventListener('click',()=>{selP&&selP.classList.remove('sel');selP=p;p.classList.add('sel');svg.appendChild(p);show(r);
+    if(panel.getBoundingClientRect().top>window.innerHeight-120)panel.scrollIntoView({behavior:'smooth',block:'nearest'});});
+  svg.appendChild(p);els.push([r,p]);});
+let sel=null;const match=(r,g)=>r.grid===g||(g==='none'&&r.eu&&!r.grid);
+const set=g=>{sel=g;root.classList.toggle('dim',!!g);els.forEach(([r,p])=>p.classList.toggle('on',match(r,g)));
+  leg.querySelectorAll('span').forEach(s=>s.style.fontWeight=s.dataset.g===g?'600':'');};
+Object.keys(C).concat(['none']).forEach(g=>{const s=document.createElement('span');s.dataset.g=g;
+  s.innerHTML='<i style="background:'+(C[g]||'#b9c3cc')+'"></i>'+(g==='none'?'No grid region':lab(g));
+  s.onmouseenter=()=>{if(!sel){root.classList.add('dim');els.forEach(([r,p])=>p.classList.toggle('on',match(r,g)))}};
+  s.onmouseleave=()=>{if(!sel)set(null)};s.onclick=()=>set(sel===g?null:g);leg.appendChild(s);});
+})();
+</script>
+</div>
