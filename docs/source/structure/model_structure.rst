@@ -101,12 +101,18 @@ boundaries and major river basins.
 This regionalization enables detailed country-level analyses while preserving
 the global interactions represented by the original GCAM framework.
 
-.. figure:: ../_static/Regional_disaggregation_in_GCAM_Europe.png
-   :width: 85%
-   :target: ../_static/Regional_disaggregation_in_GCAM_Europe.png
-   :align: center
+.. only:: html
 
-   Regional representation implemented in GCAM-Europe.
+   .. raw:: html
+      :file: ../_static/world_regions.html
+
+.. only:: not html
+
+   .. figure:: ../_static/Regional_disaggregation_in_GCAM_Europe.png
+      :width: 85%
+      :align: center
+
+      Regional representation implemented in GCAM-Europe.
 
 .. _region-map:
 

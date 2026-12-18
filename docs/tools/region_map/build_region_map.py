@@ -7,7 +7,7 @@ historical year.
 
 All data are read from a GCAM-Europe checkout:
 
-* region mappings: ``common/iso_GCAM_regID.csv``, ``common/GCAM_region_names.csv``,
+* region mappings: ``common/iso_GCAM_regID.csv``, ``common/GCAM32_to_EU.csv``, ``common/GCAM_region_names.csv``,
   ``gcam-europe/mappings/grid_regions.csv`` and ``gcam-europe/mappings/geo_to_iso_map.csv``;
 * electricity and energy-balance coverage: ``gcam-europe/nrg_bal_c.csv.gz`` (Eurostat);
 * IEA electricity where Eurostat has no data: ``data/PREBUILT_DATA.rda``, read by
@@ -128,6 +128,66 @@ def build_shapes(geojson, iso_to_id, names):
                             "eu": rid >= FIRST_EUROPEAN_ID, "d": d,
                             "countries": sorted(countries[rid])})
     return {"w": round((x1 - x0) * scale), "h": round((y1 - y0) * scale), "regions": regions}
+
+
+def equal_earth(lon, lat, z=None):
+    A1, A2, A3, A4 = 1.340264, -0.081106, 0.000893, 0.003796
+    lam, phi = np.radians(lon), np.radians(lat)
+    th = np.arcsin(math.sqrt(3) / 2 * np.sin(phi))
+    t2 = th * th
+    t6 = t2 ** 3
+    x = 2 * math.sqrt(3) * lam * np.cos(th) / (3 * (A1 + 3 * A2 * t2 + t6 * (7 * A3 + 9 * A4 * t2)))
+    y = th * (A1 + A2 * t2 + t6 * (A3 + A4 * t2))
+    return x, -y
+
+
+def build_world(geojson, iso_to_id, names, core_of=None, width=1000):
+    """All GCAM regions on an Equal Earth world map (Antarctica left out)."""
+    geoms, countries = {}, {}
+    for feat in geojson["features"]:
+        p = feat["properties"]
+        a3 = p.get("ISO_A3")
+        if a3 in (None, "-99"):
+            a3 = p.get("ADM0_A3")
+        a3 = a3.lower()
+        if a3 == "kos":
+            a3 = "xkx"
+        rid = iso_to_id.get(a3)
+        if rid is None:
+            continue
+        countries.setdefault(rid, set()).add(p["NAME"])
+        g = shape(feat["geometry"]).buffer(0)
+        if rid >= FIRST_EUROPEAN_ID and a3 not in SKIP_ISO and g.geom_type == "MultiPolygon":
+            # Natural Earth includes overseas territories in some European countries (for example,
+            # French Guiana in France); GCAM maps those to other regions, so keep only the European parts
+            overseas = [q for q in g.geoms if not (q.centroid.x > -35 and q.centroid.y > 25)]
+            g = unary_union([q for q in g.geoms if q.centroid.x > -35 and q.centroid.y > 25])
+            # French Guiana is large enough to leave a gap: give it to its own GCAM region
+            guf = [q for q in overseas if -56 < q.centroid.x < -51 and 1 < q.centroid.y < 7]
+            if a3 == "fra" and guf and "guf" in iso_to_id:
+                geoms.setdefault(iso_to_id["guf"], []).extend(guf)
+                countries.setdefault(iso_to_id["guf"], set()).add("French Guiana")
+        geoms.setdefault(rid, []).append(g)
+    world = transform(equal_earth, box(-180, -58, 180, 84).segmentize(1))
+    x0, y0, x1, y1 = world.bounds
+    scale = width / (x1 - x0)
+    regions = []
+    for rid, gs in geoms.items():
+        g = transform(equal_earth, unary_union(gs).intersection(box(-180, -58, 180, 84))).simplify(0.0025)
+        polys = [g] if g.geom_type == "Polygon" else list(getattr(g, "geoms", []))
+        parts = []
+        polys = [q for q in polys if q.geom_type == "Polygon"]
+        keep = [q for q in polys if q.area >= 4e-6] or sorted(polys, key=lambda q: q.area)[-1:]  # small islands (Malta)
+        for poly in keep:
+            for ring in [poly.exterior, *poly.interiors]:
+                parts.append("M" + "L".join(f"{(x - x0) * scale:.1f} {(y - y0) * scale:.1f}" for x, y in ring.coords) + "Z")
+        if parts:
+            r = {"id": rid, "key": names[rid], "name": names[rid].replace("_", " "),
+                 "eu": rid >= FIRST_EUROPEAN_ID, "d": "".join(parts), "countries": sorted(countries[rid])}
+            if r["eu"] and core_of:
+                r["core"] = core_of.get(names[rid])
+            regions.append(r)
+    return {"w": round(width), "h": round((y1 - y0) * scale), "regions": regions}
 
 
 def eurostat_inputs(path, geo_to_iso, iso_to_id, names):
@@ -265,6 +325,21 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html, encoding="utf-8")
     print(f"Wrote {args.out} ({len(html) // 1024} KB, {len(shapes['regions'])} regions)")
+    # GCAM-core (GCAM 32-region) region that each European region comes from
+    core_of = {r["GCAMEU_region"]: r["GCAM32_region"] for r in read_csv(ext / "common/GCAM32_to_EU.csv")}
+    world = build_world(geojson, iso_to_id, names, core_of)
+    whtml = (HERE / "world_template.html").read_text(encoding="utf-8")
+    for k, v in {"__W__": str(world["w"]), "__H__": str(world["h"]),
+                 "__DATA__": json.dumps(world, separators=(",", ":"))}.items():
+        whtml = whtml.replace(k, v)
+    wout = args.out.with_name("world_regions.html")
+    wout.write_text(whtml, encoding="utf-8")
+    print(f"Wrote {wout} ({len(whtml) // 1024} KB, {len(world['regions'])} regions)")
+    if args.preview:
+        args.preview.with_name("world_preview.html").write_text(
+            '<!DOCTYPE html><html><head><meta charset="utf-8"><title>GCAM world regions</title></head>'
+            '<body style="font-family:Lato,Helvetica,Arial,sans-serif;margin:24px;max-width:900px">' + whtml + "</body></html>",
+            encoding="utf-8")
     if args.preview:
         args.preview.write_text('<!DOCTYPE html><html><head><meta charset="utf-8">'
                                 '<meta name="viewport" content="width=device-width,initial-scale=1">'

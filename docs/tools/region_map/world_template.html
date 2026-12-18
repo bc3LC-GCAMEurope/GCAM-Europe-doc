@@ -1,0 +1,62 @@
+<div class="gcam-world">
+<style>
+.gcam-world{position:relative;margin:1.2em 0 .4em;font-size:15px;line-height:1.4;color:#2b3e50}
+.gcam-world svg{width:100%;height:auto;display:block}
+.gcam-world path{stroke:#fff;stroke-width:.45;transition:opacity .15s,filter .15s}
+.gcam-world path.eu{cursor:pointer}
+.gcam-world path.hl{stroke:#1f2d3a;stroke-width:1.2;filter:brightness(1.06)}
+.gcam-world.dim path:not(.on){opacity:.3}
+.gcam-world.dim path.on.eu{stroke:#5a2a12;stroke-width:.6}
+.gcam-world .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid #cfd8df;border-radius:6px;padding:.4em .65em;font-size:.82em;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;max-width:300px;z-index:2}
+.gcam-world .tip .m{color:#6b7781}
+.gcam-world .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.3em 1.4em;margin:.5em 0 0;font-size:.85em}
+.gcam-world .legend span{display:inline-flex;align-items:center;gap:.4em;cursor:pointer;padding:.1em .3em;border-radius:4px}
+.gcam-world .legend span:hover{background:#eef2f5}
+.gcam-world .legend i{display:inline-block;width:1.1em;height:.8em;border-radius:2px}
+.gcam-world .legend span:last-child i{width:2.2em}
+.gcam-world .cap{text-align:center;font-size:.9em;color:#404040;margin:.5em 1em 0;line-height:1.45;font-style:italic}
+</style>
+<svg viewBox="0 0 __W__ __H__" role="img" aria-label="World map of the GCAM-Europe regions"></svg>
+<div class="tip"></div>
+<div class="legend"></div>
+<p class="cap"></p>
+<script>
+(function(){
+const D=__DATA__;
+const BLUE=['#c6dbef','#6baed6','#2171b5','#9ecae1','#08519c','#4292c6','#a6bddb','#3182bd'];
+const CORE={'EU-15':['EU-15','#f28e2b'],'EU-12':['EU-12','#d6452a'],'Europe_Non_EU':['Europe non-EU','#f5c242'],
+ 'European Free Trade Association':['European Free Trade Association','#9e2a2b'],'Ukraine':['Ukraine','#f9a870']};
+const root=document.currentScript.parentElement, svg=root.querySelector('svg'), tip=root.querySelector('.tip'), leg=root.querySelector('.legend');
+const ns='http://www.w3.org/2000/svg';
+const eu=D.regions.filter(r=>r.eu), nEU=eu.length, nRow=D.regions.length-nEU;
+const members=c=>eu.filter(r=>r.core===c).map(r=>r.name).sort();
+const els=[];
+const light=(on)=>{root.classList.add('dim');els.forEach(([r,p])=>p.classList.toggle('on',on(r)));};
+const clear=()=>{root.classList.remove('dim');els.forEach(([r,p])=>p.classList.remove('on','hl'));};
+function place(e){const b=root.getBoundingClientRect();let x=e.clientX-b.left+14,y=e.clientY-b.top+14;
+  if(x+tip.offsetWidth>b.width)x=e.clientX-b.left-tip.offsetWidth-10;x=Math.max(0,Math.min(x,b.width-tip.offsetWidth));tip.style.left=x+'px';tip.style.top=y+'px';}
+D.regions.forEach(r=>{
+  const p=document.createElementNS(ns,'path');p.setAttribute('d',r.d);
+  p.style.fill=r.eu?(CORE[r.core]||['','#f28e2b'])[1]:BLUE[(r.id*3)%BLUE.length];
+  if(r.eu)p.classList.add('eu');
+  p.addEventListener('mouseenter',()=>{if(r.eu){light(x=>x.core===r.core);}else{light(x=>x===r);}});
+  p.addEventListener('mousemove',e=>{let h;
+    if(r.eu){const m=members(r.core),c=CORE[r.core]?CORE[r.core][0]:r.core;
+      h='<b>'+c+'</b> <span class="m">&middot; GCAM-core region</span><br>'+(m.length>1?'Split into '+m.length+' GCAM-Europe regions: '+m.join(', '):'Kept as one region in GCAM-Europe')+
+        '<br><span class="m">Click to see the data of '+r.name+' in the map below</span>';}
+    else{h='<b>'+r.name+'</b> <span class="m">&middot; GCAM-core region</span>';
+      if(r.countries.length>1||r.countries[0]!==r.name)h+='<br>'+r.countries.slice(0,12).join(', ')+(r.countries.length>12?', &hellip; ('+r.countries.length+' countries)':'');}
+    tip.innerHTML=h;tip.style.display='block';place(e);});
+  p.addEventListener('mouseleave',()=>{tip.style.display='none';clear();});
+  if(r.eu)p.addEventListener('click',()=>{if(window.GCAM_EU_MAP)window.GCAM_EU_MAP.select(r.key)});
+  svg.appendChild(p);els.push([r,p]);
+});
+Object.keys(CORE).filter(c=>members(c).length).forEach(c=>{const s=document.createElement('span');
+  s.innerHTML='<i style="background:'+CORE[c][1]+'"></i>'+CORE[c][0]+' ('+members(c).length+')';
+  s.onmouseenter=()=>light(x=>x.core===c);s.onmouseleave=clear;leg.appendChild(s);});
+const s=document.createElement('span');s.innerHTML='<i style="background:linear-gradient(90deg,'+BLUE.slice(0,4).join(',')+')"></i>Other GCAM regions ('+nRow+')';
+s.onmouseenter=()=>light(x=>!x.eu);s.onmouseleave=clear;leg.appendChild(s);
+root.querySelector('.cap').textContent='Regional representation of GCAM-Europe: '+(nEU+nRow)+' regions. The '+nEU+' European regions are coloured by the GCAM-core region they come from. Hover over Europe to highlight each GCAM-core region and the countries it is split into, and click a country to see its input data in the map below.';
+})();
+</script>
+</div>

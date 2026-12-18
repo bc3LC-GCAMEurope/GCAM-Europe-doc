@@ -114,6 +114,9 @@ Object.keys(C).concat(['none']).forEach(g=>{const s=document.createElement('span
   s.innerHTML='<i style="background:'+(C[g]||'#b9c3cc')+'"></i>'+(g==='none'?'No grid region':lab(g));
   s.onmouseenter=()=>{if(!sel){root.classList.add('dim');els.forEach(([r,p])=>p.classList.toggle('on',match(r,g)))}};
   s.onmouseleave=()=>{if(!sel)set(null)};s.onclick=()=>set(sel===g?null:g);leg.appendChild(s);});
+window.GCAM_EU_MAP={select:key=>{const f=els.find(([r])=>r.key===key);if(!f)return;const [r,p]=f;
+  selP&&selP.classList.remove('sel');selP=p;p.classList.add('sel');svg.appendChild(p);show(r);
+  root.scrollIntoView({behavior:'smooth',block:'start'});}};
 })();
 </script>
 </div>

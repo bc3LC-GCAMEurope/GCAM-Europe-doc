@@ -1,8 +1,13 @@
 # Interactive region map
 
-`build_region_map.py` generates `docs/source/_static/region_map.html`, the
-interactive map shown in *Model Structure > Regional representation*. The page
-includes it with `.. raw:: html` and `:file:`.
+`build_region_map.py` generates the two interactive maps shown in
+*Model Structure > Regional representation*, which the page includes with
+`.. raw:: html` and `:file:`:
+
+- `docs/source/_static/world_regions.html`: world map of the 66 GCAM-Europe
+  regions. Clicking a European region opens its data in the map of Europe.
+- `docs/source/_static/region_map.html`: map of the European regions with
+  their input data.
 
 Clicking a region shows the input data that GCAM-Europe uses for it in the base
 year (population, GDP, electricity production by technology, electricity trade)
@@ -43,4 +48,5 @@ Options:
 
 - `build_region_map.py`: reads the GCAM-Europe inputs and writes the map
 - `extract_iea_electricity.R`: extracts the IEA electricity output from `PREBUILT_DATA.rda`
-- `template.html`: HTML, CSS and JavaScript of the map
+- `template.html`: HTML, CSS and JavaScript of the map of Europe
+- `world_template.html`: HTML, CSS and JavaScript of the world map
